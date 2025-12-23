@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" Version="11.3.5"/>
+        <PackageReference Include="Avalonia.Desktop" Version="11.3.5"/>
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.5"/>
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.5"/>
+        <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
+        <PackageReference Include="Avalonia.Diagnostics" Version="11.3.5">
+            <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+            <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Remove="Assets\000-odcisk.jpg" />
+      <AvaloniaResource Include="Assets\000-odcisk.jpg" />
+      <None Remove="Assets\000-zdjecie.jpg" />
+      <AvaloniaResource Include="Assets\000-zdjecie.jpg" />
+      <None Remove="Assets\111-odcisk.jpg" />
+      <AvaloniaResource Include="Assets\111-odcisk.jpg" />
+      <None Remove="Assets\111-zdjecie.jpg" />
+      <AvaloniaResource Include="Assets\111-zdjecie.jpg" />
+      <None Remove="Assets\333-odcisk.jpg" />
+      <AvaloniaResource Include="Assets\333-odcisk.jpg" />
+      <None Remove="Assets\333-zdjecie.jpg" />
+      <AvaloniaResource Include="Assets\333-zdjecie.jpg" />
+      <None Remove="Assets\brak-odciski.jpg" />
+      <None Remove="Assets\brak-zdjecie.jpg" />
+      <None Remove="Assets\222-odciski.jpg" />
+      <AvaloniaResource Include="Assets\222-odciski.jpg" />
+      <None Remove="Assets\222-zdjecie.jpg" />
+      <AvaloniaResource Include="Assets\222-zdjecie.jpg" />
+    </ItemGroup>
+</Project>
